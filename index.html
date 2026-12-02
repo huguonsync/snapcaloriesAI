@@ -33,7 +33,7 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -83,12 +83,14 @@
             <span class="text-base font-black tracking-tight text-orange-600 uppercase">CALORIESNAP</span>
             <span class="text-[10px] font-bold bg-green-900 text-white px-1.5 py-0.5 rounded-full">AI</span>
           </div>
-          <p class="text-[11px] text-stone-500 font-medium">Snap & Kira Kalori Makanan</p>
+          <p class="text-[11px] text-stone-500 font-medium">Snap &amp; Kira Kalori Makanan</p>
         </div>
       </div>
-
-      <!-- Action Buttons: API Key & Daily Target -->
+      <!-- Action Buttons: Sync, API Key & Daily Target -->
       <div class="flex items-center gap-1.5">
+        <button onclick="openSyncModal()" title="Sync Peranti (Telefon & Laptop)" class="flex items-center justify-center w-9 h-9 text-xs bg-[#f5eee4] hover:bg-[#eadfce] active:scale-95 transition rounded-full border border-[#e5d8c5] text-stone-700">
+          <i class="fa-solid fa-arrows-rotate text-emerald-700"></i>
+        </button>
         <button onclick="openApiModal()" title="Tetapan Gemini API Key" class="flex items-center justify-center w-9 h-9 text-xs bg-[#f5eee4] hover:bg-[#eadfce] active:scale-95 transition rounded-full border border-[#e5d8c5] text-stone-700">
           <i class="fa-solid fa-key text-orange-600"></i>
         </button>
@@ -138,7 +140,7 @@
               <div class="w-24 h-24 rounded-full bg-white/80 border-2 border-white shadow-md flex flex-col items-center justify-center text-center p-2">
                 <span class="text-[10px] font-bold uppercase text-stone-500">Hari Ini</span>
                 <span id="heroCalorieCount" class="text-lg font-black text-[#14532d] leading-tight">0</span>
-                <span class="text-[10px] font-semibold text-stone-600">/ <span id="heroGoalCount">2000</span> kcal</span>
+                <span class="text-[10px] font-semibold text-stone-600">/ <span id="heroGoalCount">2,000</span> kcal</span>
               </div>
             </div>
           </div>
@@ -178,7 +180,7 @@
             <div>
               <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Ringkasan Kalori Hari Ini</p>
               <h3 class="text-xl font-extrabold text-stone-900 mt-0.5">
-                <span id="currentCalories">0</span> <span class="text-xs font-medium text-stone-500">/ <span id="maxCalories">2000</span> kcal</span>
+                <span id="currentCalories">0</span> <span class="text-xs font-medium text-stone-500">/ <span id="maxCalories">2,000</span> kcal</span>
               </h3>
             </div>
             <span id="calorieStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800">
@@ -296,7 +298,7 @@
             </div>
 
             <!-- Save Button -->
-            <button onclick="saveCurrentFoodToDiary()" class="w-full bg-orange-600 hover:bg-orange-700 active:scale-98 text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-sm transition">
+            <button onclick="saveCurrentFoodToDiary()" class="w-full bg-orange-600 hover:bg-orange-700 active:scale-95 text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-sm transition">
               <i class="fa-solid fa-plus-circle"></i>
               <span>Simpan ke Rekod Hari Ini</span>
             </button>
@@ -395,7 +397,7 @@
 
     </div>
 
-    <!-- Bottom Navigation Bar (Konsep Pil Aktif Jingga Seperti Gambar Rujukan) -->
+    <!-- Bottom Navigation Bar -->
     <nav class="absolute bottom-0 inset-x-0 bg-[#fdfaf6]/95 backdrop-blur-md border-t border-[#eae0d2] px-4 py-2 flex justify-around items-center z-30">
       <button onclick="switchTab('dashboard')" id="navDashboard" class="flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl bg-orange-600 text-white shadow-sm transition-all">
         <i class="fa-solid fa-house text-sm"></i>
@@ -454,6 +456,33 @@
       </div>
     </div>
 
+    <!-- Modal Sync Peranti (Telefon & Laptop) -->
+    <div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-[#fdfaf6] border border-[#e5d8c5] w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-xl">
+        <h3 class="font-extrabold text-base text-stone-900 flex items-center gap-2">
+          <i class="fa-solid fa-arrows-rotate text-emerald-700"></i>
+          <span>Sync Peranti (Telefon &amp; Laptop)</span>
+        </h3>
+        <p class="text-xs text-stone-500 leading-relaxed">
+          Gunakan <strong>Kod Sync</strong> yang sama pada telefon dan laptop anda supaya sasaran kalori serta rekod makanan sentiasa selari.
+        </p>
+        <div class="space-y-2">
+          <label for="syncKeyInput" class="text-[11px] font-bold text-stone-700 block">Kod Sync Anda:</label>
+          <div class="flex gap-2">
+            <input type="text" id="syncKeyInput" class="flex-1 bg-white border border-[#d9c9b2] rounded-2xl px-3 py-2 text-stone-900 font-mono font-bold text-xs uppercase focus:outline-none focus:border-emerald-600" placeholder="CTH: AZRIE-2026">
+            <button onclick="copySyncKey()" title="Salin Kod Sync" class="px-3 py-2 bg-[#f2e9dc] hover:bg-[#e5d8c5] text-stone-700 rounded-2xl text-xs font-bold transition">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+          <p class="text-[10px] text-stone-400">Hanya huruf, nombor dan tanda sengkang (-). Minimum 4 aksara.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="closeSyncModal()" class="flex-1 py-2.5 text-xs font-bold bg-[#f2e9dc] hover:bg-[#e5d8c5] text-stone-700 rounded-2xl transition">Batal</button>
+          <button onclick="saveSyncKey()" class="flex-1 py-2.5 text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl transition">Sambung &amp; Sync</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast Notification Box -->
     <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 transform transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
       <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -466,7 +495,7 @@
         <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
         <span id="dbStatusText" class="font-medium">Menyambung ke Firebase...</span>
       </span>
-      <span id="dbUserBadge" class="font-mono text-stone-500">Cloud Sync</span>
+      <button onclick="openSyncModal()" id="dbUserBadge" title="Klik untuk tukar Kod Sync" class="font-mono text-emerald-800 hover:underline font-semibold">Sync: ...</button>
     </div>
 
   </main>
@@ -474,7 +503,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // Konfigurasi Firebase untuk projek snap-calories-ai
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'snap-calories-ai';
@@ -501,79 +530,195 @@
     let currentAnalysisData = null;
     let currentUser = null;
     let unsubscribeMeals = null;
+    let unsubscribeGoal = null;
+    let storageMode = 'public'; // 'public' untuk sync merentas peranti, 'user' sebagai fallback
+    let toastTimer = null;
 
-    // Kemaskini status sambungan pangkalan data di UI
-    function setDbStatus(state, label) {
-      const dot = document.getElementById('dbStatusDot');
-      const text = document.getElementById('dbStatusText');
-      if (!dot || !text) return;
-
-      if (state === 'connected') {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-600";
-      } else if (state === 'offline') {
-        dot.className = "w-2 h-2 rounded-full bg-rose-600";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
-      }
-      text.textContent = label;
+    // Bersihkan format Kod Sync supaya selamat untuk laluan Firestore
+    function sanitizeSyncKey(raw) {
+      return String(raw || '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9-]/g, '')
+        .slice(0, 24);
     }
 
-    // Rujukan dokumen sasaran kalori pengguna
-    function getGoalDocRef(uid) {
-      return doc(db, 'artifacts', appId, 'users', uid, 'settings', 'calorieGoal');
-    }
-
-    // Rujukan koleksi log makanan pengguna
-    function getMealsCollectionRef(uid) {
-      return collection(db, 'artifacts', appId, 'users', uid, 'meals');
-    }
-
-    // Muat turun sasaran kalori dari Firestore
-    async function loadUserGoal(uid) {
+    // Dapatkan atau jana Kod Sync awal untuk peranti ini
+    function loadInitialSyncKey() {
       try {
-        const snap = await getDoc(getGoalDocRef(uid));
-        if (snap.exists() && snap.data().dailyGoal) {
-          dailyGoal = Number(snap.data().dailyGoal);
-          updateUI();
-        }
+        const saved = localStorage.getItem('caloriesnap_sync_key');
+        const cleaned = sanitizeSyncKey(saved);
+        if (cleaned.length >= 4) return cleaned;
       } catch (err) {
-        console.error("Gagal memuatkan sasaran kalori dari Firestore:", err);
+        console.warn("Tidak dapat membaca Kod Sync dari localStorage:", err);
       }
+      const generated = 'SNAP-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+      try {
+        localStorage.setItem('caloriesnap_sync_key', generated);
+      } catch (err) {
+        console.warn("Tidak dapat menyimpan Kod Sync ke localStorage:", err);
+      }
+      return generated;
+    }
+
+    let activeSyncKey = loadInitialSyncKey();
+
+    // Kemaskini paparan indikator status Firebase di bahagian bawah
+    function setDbStatus(status, text) {
+      const dot = document.getElementById('dbStatusDot');
+      const label = document.getElementById('dbStatusText');
+      if (!dot || !label) return;
+      label.textContent = text;
+      if (status === 'connected') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      } else if (status === 'connecting') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      }
+    }
+
+    // Paparkan mesej pemberitahuan (Toast) tanpa menggunakan alert()
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      if (!toast || !toastMsg || !toastIcon) return;
+
+      toastMsg.textContent = message;
+      toastIcon.className = isError
+        ? 'fa-solid fa-circle-exclamation text-rose-400'
+        : 'fa-solid fa-circle-check text-emerald-400';
+
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-4');
+      }, 3000);
+    }
+
+    // Rujukan dokumen sasaran kalori (menyokong mod sync awam & fallback mod pengguna)
+    function getGoalDocRef() {
+      if (storageMode === 'public') {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'caloriesnap_settings', activeSyncKey);
+      }
+      return doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'calorieGoal');
+    }
+
+    // Rujukan koleksi log makanan (menyokong mod sync awam & fallback mod pengguna)
+    function getMealsCollectionRef() {
+      if (storageMode === 'public') {
+        return collection(db, 'artifacts', appId, 'public', 'data', 'caloriesnap_meals');
+      }
+      return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'meals');
+    }
+
+    // Tukar secara automatik ke laluan peribadi jika laluan sync awam tiada kebenaran
+    function fallbackToUserStorage() {
+      if (storageMode !== 'public' || !currentUser) return false;
+      storageMode = 'user';
+      connectSyncStreams();
+      return true;
+    }
+
+    // Pantau perubahan sasaran kalori secara real-time di Firestore
+    function subscribeToGoal() {
+      if (unsubscribeGoal) {
+        unsubscribeGoal();
+      }
+      unsubscribeGoal = onSnapshot(
+        getGoalDocRef(),
+        (snap) => {
+          if (snap.exists() && snap.data().dailyGoal) {
+            dailyGoal = Number(snap.data().dailyGoal);
+            updateUI();
+          }
+        },
+        (err) => {
+          if (err.code === 'permission-denied' && fallbackToUserStorage()) {
+            return;
+          }
+          console.error("Ralat langganan sasaran kalori Firestore:", err);
+        }
+      );
     }
 
     // Pantau perubahan rekod makanan secara real-time di Firestore
-    function subscribeToMeals(uid) {
+    function subscribeToMeals() {
       if (unsubscribeMeals) {
         unsubscribeMeals();
       }
-      const mealsRef = getMealsCollectionRef(uid);
+      const mealsRef = getMealsCollectionRef();
       unsubscribeMeals = onSnapshot(
         mealsRef,
         (snapshot) => {
           const fetchedMeals = [];
           snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            // Tapis mengikut Kod Sync apabila berada dalam mod sync merentas peranti
+            if (storageMode === 'public' && data.syncKey !== activeSyncKey) {
+              return;
+            }
             fetchedMeals.push({
-              ...docSnap.data(),
-              id: docSnap.data().id || docSnap.id
+              ...data,
+              id: data.id || docSnap.id,
+              docId: docSnap.id
             });
           });
           fetchedMeals.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
           meals = fetchedMeals;
+          setDbStatus(
+            'connected',
+            storageMode === 'public' ? 'Firebase Sync Aktif' : 'Firebase Aktif (Mod Peranti)'
+          );
           updateUI();
           if (!document.getElementById('tabStats').classList.contains('hidden')) {
             renderStats();
           }
         },
         (err) => {
+          if (err.code === 'permission-denied' && fallbackToUserStorage()) {
+            return;
+          }
           console.error("Ralat langganan Firestore meals:", err);
-          setDbStatus('offline', 'Mod Tempatan (Semak Config Firebase)');
+          if (err.code === 'permission-denied') {
+            setDbStatus('offline', 'Perlu Kemaskini Firestore Rules');
+            showToast("Sila kemaskini Firestore Rules di Firebase Console.", true);
+          } else {
+            setDbStatus('offline', 'Mod Tempatan (Semak Config Firebase)');
+          }
         }
       );
     }
 
+    // Sambung semula langganan Firestore apabila Kod Sync ditukar
+    function connectSyncStreams() {
+      const badge = document.getElementById('dbUserBadge');
+      if (badge) {
+        badge.textContent = `Sync: ${activeSyncKey}`;
+      }
+      if (!currentUser) return;
+      setDbStatus('connecting', 'Menyelaras data...');
+      subscribeToGoal();
+      subscribeToMeals();
+    }
+
     // Inisialisasi Auth & Firestore
-    window.addEventListener('DOMContentLoaded', async () => {
-      updateUI();
+    async function initAuth() {
+      const badge = document.getElementById('dbUserBadge');
+      if (badge) {
+        badge.textContent = `Sync: ${activeSyncKey}`;
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+          connectSyncStreams();
+        }
+      });
+
       try {
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
@@ -581,55 +726,45 @@
           await signInAnonymously(auth);
         }
       } catch (err) {
-        console.error("Gagal log masuk Firebase Auth:", err);
-        setDbStatus('offline', 'Mod Tempatan (Belum Dikonfigurasi)');
+        console.error("Ralat log masuk Firebase:", err);
+        setDbStatus('offline', 'Mod Luar Talian (Auth Gagal)');
       }
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        currentUser = user;
-        const badge = document.getElementById('dbUserBadge');
-        if (badge) {
-          badge.textContent = `UID: ${user.uid.slice(0, 8)}...`;
-        }
-        setDbStatus('connected', 'Firebase Firestore Aktif');
-        await loadUserGoal(user.uid);
-        subscribeToMeals(user.uid);
-      } else {
-        currentUser = null;
-        if (unsubscribeMeals) {
-          unsubscribeMeals();
-          unsubscribeMeals = null;
-        }
-      }
-    });
-
-    // Toast Notifikasi
-    function showToast(message, isError = false) {
-      const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toastMessage');
-      const toastIcon = document.getElementById('toastIcon');
-
-      toastMessage.textContent = message;
-      toastIcon.className = isError
-        ? "fa-solid fa-triangle-exclamation text-rose-400"
-        : "fa-solid fa-circle-check text-emerald-400";
-
-      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 3000);
     }
 
-    // Pilih kategori penapis
-    window.selectCategory = function(cat) {
-      selectedCategory = cat;
+    // Tukar Tab Navigasi Bawah
+    window.switchTab = function(tabName) {
+      const tabs = {
+        dashboard: document.getElementById('tabDashboard'),
+        diary: document.getElementById('tabDiary'),
+        stats: document.getElementById('tabStats')
+      };
+      const navs = {
+        dashboard: document.getElementById('navDashboard'),
+        diary: document.getElementById('navDiary'),
+        stats: document.getElementById('navStats')
+      };
+
+      Object.keys(tabs).forEach((key) => {
+        if (key === tabName) {
+          tabs[key].classList.remove('hidden');
+          navs[key].className = "flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl bg-orange-600 text-white shadow-sm transition-all";
+        } else {
+          tabs[key].classList.add('hidden');
+          navs[key].className = "flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl text-stone-600 hover:text-orange-600 transition-all";
+        }
+      });
+
+      if (tabName === 'stats') {
+        renderStats();
+      }
+    };
+
+    // Tapis mengikut kategori makanan/minuman
+    window.selectCategory = function(category) {
+      selectedCategory = category;
       document.querySelectorAll('.cat-pill').forEach((btn) => {
-        if (btn.dataset.cat === cat) {
+        const isActive = btn.dataset.cat === category;
+        if (isActive) {
           btn.className = "cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-white border-2 border-orange-500 text-orange-600 shadow-sm transition";
         } else {
           btn.className = "cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition";
@@ -638,49 +773,16 @@
       updateUI();
     };
 
-    // Tukar Tab Navigasi Bawah
-    window.switchTab = function(tab) {
-      const tabDash = document.getElementById('tabDashboard');
-      const tabDiary = document.getElementById('tabDiary');
-      const tabStats = document.getElementById('tabStats');
-
-      const navDash = document.getElementById('navDashboard');
-      const navDiary = document.getElementById('navDiary');
-      const navStats = document.getElementById('navStats');
-
-      const inactiveClass = "flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl text-stone-600 hover:text-orange-600 transition-all";
-      const activeClass = "flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl bg-orange-600 text-white shadow-sm transition-all";
-
-      tabDash.classList.add('hidden');
-      tabDiary.classList.add('hidden');
-      tabStats.classList.add('hidden');
-
-      navDash.className = inactiveClass;
-      navDiary.className = inactiveClass;
-      navStats.className = inactiveClass;
-
-      if (tab === 'dashboard') {
-        tabDash.classList.remove('hidden');
-        navDash.className = activeClass;
-      } else if (tab === 'diary') {
-        tabDiary.classList.remove('hidden');
-        navDiary.className = activeClass;
-        updateUI();
-      } else {
-        tabStats.classList.remove('hidden');
-        navStats.className = activeClass;
-        renderStats();
-      }
-    };
-
     // Modal Sasaran Kalori
     window.openGoalModal = function() {
       document.getElementById('calorieGoalInput').value = dailyGoal;
       document.getElementById('goalModal').classList.remove('hidden');
     };
+
     window.closeGoalModal = function() {
       document.getElementById('goalModal').classList.add('hidden');
     };
+
     window.saveCalorieGoal = async function() {
       const val = parseInt(document.getElementById('calorieGoalInput').value, 10);
       if (val && val >= 500 && val <= 8000) {
@@ -690,11 +792,12 @@
 
         if (currentUser) {
           try {
-            await setDoc(getGoalDocRef(currentUser.uid), {
+            await setDoc(getGoalDocRef(), {
               dailyGoal: dailyGoal,
+              syncKey: activeSyncKey,
               updatedAt: new Date().toISOString()
             }, { merge: true });
-            showToast("Sasaran kalori disimpan ke Firebase!");
+            showToast("Sasaran kalori disimpan & disync!");
           } catch (err) {
             console.error("Ralat simpan sasaran ke Firestore:", err);
             showToast("Sasaran dikemaskini secara lokal.", true);
@@ -707,224 +810,284 @@
       }
     };
 
-    // Modal Gemini API Key
-    window.openApiModal = function() {
+    // Modal Sync Peranti (Kod Profil Bersama)
+    window.openSyncModal = function() {
+      document.getElementById('syncKeyInput').value = activeSyncKey;
+      document.getElementById('syncModal').classList.remove('hidden');
+    };
+
+    window.closeSyncModal = function() {
+      document.getElementById('syncModal').classList.add('hidden');
+    };
+
+    window.copySyncKey = function() {
+      const input = document.getElementById('syncKeyInput');
+      if (!input) return;
+      const val = sanitizeSyncKey(input.value) || activeSyncKey;
+      const temp = document.createElement('textarea');
+      temp.value = val;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
       try {
-        document.getElementById('geminiApiKeyInput').value = localStorage.getItem('caloriesnap_gemini_key') || '';
+        document.execCommand('copy');
+        showToast(`Kod Sync "${val}" disalin!`);
       } catch (err) {
-        console.warn("Tidak dapat membaca localStorage:", err);
+        showToast("Gagal menyalin kod secara automatik.", true);
       }
+      document.body.removeChild(temp);
+    };
+
+    window.saveSyncKey = function() {
+      const raw = document.getElementById('syncKeyInput').value;
+      const cleaned = sanitizeSyncKey(raw);
+      if (cleaned.length < 4) {
+        showToast("Kod Sync mesti sekurang-kurangnya 4 aksara.", true);
+        return;
+      }
+      activeSyncKey = cleaned;
+      storageMode = 'public';
+      try {
+        localStorage.setItem('caloriesnap_sync_key', activeSyncKey);
+      } catch (err) {
+        console.warn("Gagal menyimpan Kod Sync ke localStorage:", err);
+      }
+      closeSyncModal();
+      connectSyncStreams();
+      showToast(`Disambung ke Kod Sync: ${activeSyncKey}`);
+    };
+
+    // Modal Gemini API Key
+    function getGeminiApiKey() {
+      try {
+        return (localStorage.getItem('caloriesnap_gemini_api_key') || '').trim();
+      } catch (err) {
+        return '';
+      }
+    }
+
+    window.openApiModal = function() {
+      document.getElementById('geminiApiKeyInput').value = getGeminiApiKey();
       document.getElementById('apiModal').classList.remove('hidden');
     };
+
     window.closeApiModal = function() {
       document.getElementById('apiModal').classList.add('hidden');
     };
+
     window.saveGeminiApiKey = function() {
       const key = document.getElementById('geminiApiKeyInput').value.trim();
       try {
         if (key) {
-          localStorage.setItem('caloriesnap_gemini_key', key);
-          showToast("Gemini API Key disimpan di pelayar anda.");
+          localStorage.setItem('caloriesnap_gemini_api_key', key);
+          showToast("Gemini API Key berjaya disimpan!");
         } else {
-          localStorage.removeItem('caloriesnap_gemini_key');
-          showToast("Gemini API Key dikosongkan.");
+          localStorage.removeItem('caloriesnap_gemini_api_key');
+          showToast("Gemini API Key dipadam.");
         }
       } catch (err) {
-        console.error("Gagal menyimpan API Key ke localStorage:", err);
-        showToast("Gagal menyimpan API Key.", true);
+        showToast("Gagal menyimpan API Key di pelayar.", true);
       }
       closeApiModal();
     };
 
-    // Memproses fail imej makanan/minuman
+    // Pengendalian Gambar Makanan / Minuman yang Dipilih
     window.handleImageSelected = function(event) {
-      const file = event.target.files[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
 
+      // Reset input supaya fail sama boleh dipilih semula
+      event.target.value = '';
+
+      // Pastikan berada di tab utama untuk melihat pratonton & keputusan
       switchTab('dashboard');
 
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const base64Data = e.target.result;
+      reader.onload = async function(e) {
+        const dataUrl = e.target.result;
+        const mimeType = file.type || 'image/jpeg';
+        const base64Data = dataUrl.split(',')[1];
+
+        document.getElementById('imagePreview').src = dataUrl;
         document.getElementById('analysisSection').classList.remove('hidden');
-        document.getElementById('imagePreview').src = base64Data;
-        document.getElementById('resultCard').classList.add('hidden');
-        document.getElementById('loadingIndicator').classList.remove('hidden');
         document.getElementById('scanningLine').classList.remove('hidden');
+        document.getElementById('loadingIndicator').classList.remove('hidden');
+        document.getElementById('resultCard').classList.add('hidden');
 
-        document.getElementById('analysisSection').scrollIntoView({ behavior: 'smooth' });
+        // Skrol ke bahagian analisis
+        document.getElementById('analysisSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-        analyzeFoodWithGemini(base64Data);
+        await analyzeFoodImage(base64Data, mimeType);
       };
       reader.readAsDataURL(file);
     };
 
-    // Batal analisis semasa
+    // Batalkan Analisis Semasa
     window.cancelAnalysis = function() {
-      document.getElementById('analysisSection').classList.add('hidden');
-      document.getElementById('imagePreview').src = "";
       currentAnalysisData = null;
+      document.getElementById('analysisSection').classList.add('hidden');
+      document.getElementById('scanningLine').classList.add('hidden');
+      document.getElementById('loadingIndicator').classList.add('hidden');
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('imagePreview').src = '';
     };
 
-    // Panggilan API Gemini Multimodal untuk analisis makanan & minuman
-    async function analyzeFoodWithGemini(fullBase64String) {
-      const base64Content = fullBase64String.split(',')[1];
-      const mimeType = fullBase64String.split(';')[0].split(':')[1] || "image/jpeg";
+    // Panggilan Gemini API untuk Analisis Gambar Makanan/Minuman
+    async function analyzeFoodImage(base64Data, mimeType) {
+      const apiKey = getGeminiApiKey();
+      const modelName = apiKey ? 'gemini-2.5-flash' : 'gemini-2.5-flash-preview-09-2025';
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-      const systemPrompt = `Anda ialah pakar pemakanan (Nutritionist & Calorie Counter AI) terkemuka Malaysia & Asia Tenggara.
-Analisis gambar makanan atau minuman yang dimuat naik dengan teliti.
-Kenal pasti:
-1. Nama makanan atau minuman (Bahasa Melayu, sertakan nama popular jika hidangan/minuman tempatan seperti Nasi Lemak, Roti Canai, Char Kway Teow, Teh Tarik, Kopi Ais, Milo Ais, Air Kelapa, dll).
-2. Anggaran saiz hidangan atau sukatan minuman (cth: 1 pinggan biasa, 1 gelas 300ml).
-3. Anggaran jumlah kalori (kcal).
-4. Anggaran makronutrien dalam gram: Karbohidrat, Protein, Lemak.
-5. Senarai bahan atau komponen yang dikesan dalam gambar (3 hingga 5 komponen).
-6. Kategori yang paling sesuai: pilih salah satu daripada ["Sarapan", "Makan Tengah Hari", "Makan Malam", "Minuman", "Snek"].
-7. Nasihat pemakanan ringkas dan padat (1-2 ayat).
-
-Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
+      const promptText = `Analisis gambar makanan atau minuman ini dengan teliti dalam Bahasa Melayu.
+Berikan jawapan HANYA dalam format JSON yang sah dengan struktur berikut:
 {
-  "foodName": "Nama Makanan atau Minuman",
-  "category": "Makan Tengah Hari",
-  "portion": "1 pinggan biasa (~320g)",
-  "calories": 550,
-  "carbs": 65,
-  "protein": 22,
-  "fat": 18,
-  "ingredients": ["Komponen 1", "Komponen 2", "Komponen 3"],
-  "tip": "Nasihat pemakanan ringkas."
-}`;
-
-      const userPrompt = "Sila kenal pasti makanan atau minuman dalam gambar ini dan kira kandungan kalorinya.";
+  "name": "Nama makanan atau minuman",
+  "category": "Pilih satu sahaja daripada: Sarapan, Makan Tengah Hari, Makan Malam, Minuman, Snek",
+  "portion": "Anggaran saiz hidangan (cth: 1 pinggan ~350g atau 1 gelas ~300ml)",
+  "calories": 450,
+  "carbs": 55,
+  "protein": 20,
+  "fat": 15,
+  "ingredients": ["Komponen 1 (~200 kcal)", "Komponen 2 (~150 kcal)"],
+  "tip": "Satu tip pemakanan ringkas dan praktikal dalam Bahasa Melayu."
+}
+Pastikan nilai calories, carbs, protein, dan fat ialah nombor bulat sahaja.`;
 
       const payload = {
         contents: [
           {
             role: "user",
             parts: [
-              { text: userPrompt },
+              { text: promptText },
               {
                 inlineData: {
                   mimeType: mimeType,
-                  data: base64Content
+                  data: base64Data
                 }
               }
             ]
           }
         ],
-        systemInstruction: {
-          parts: [{ text: systemPrompt }]
-        },
         generationConfig: {
           responseMimeType: "application/json"
         }
       };
 
-      let apiKey = "";
-      try {
-        apiKey = localStorage.getItem('caloriesnap_gemini_key') || "";
-      } catch (err) {
-        console.warn("Tidak dapat membaca API Key dari localStorage:", err);
+      const maxRetries = 3;
+      let lastError = null;
+
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            const errText = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errText}`);
+          }
+
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) {
+            throw new Error("Tiada respons teks daripada Gemini AI.");
+          }
+
+          const cleanedJson = rawText.replace(/```json|```/gi, '').trim();
+          const parsed = JSON.parse(cleanedJson);
+
+          const now = new Date();
+          const formattedTime = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+
+          currentAnalysisData = {
+            id: Date.now(),
+            name: parsed.name || 'Hidangan Dikesan',
+            category: parsed.category || 'Makan Tengah Hari',
+            portion: parsed.portion || '1 hidangan',
+            calories: Math.max(0, Math.round(Number(parsed.calories) || 0)),
+            carbs: Math.max(0, Math.round(Number(parsed.carbs) || 0)),
+            protein: Math.max(0, Math.round(Number(parsed.protein) || 0)),
+            fat: Math.max(0, Math.round(Number(parsed.fat) || 0)),
+            ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
+            tip: parsed.tip || 'Nikmati hidangan anda secara seimbang bersama air kosong yang mencukupi.',
+            time: formattedTime,
+            createdAt: now.toISOString()
+          };
+
+          displayAnalysisResult(currentAnalysisData);
+          return;
+        } catch (err) {
+          lastError = err;
+          if (attempt < maxRetries - 1) {
+            await new Promise((res) => setTimeout(res, 1000 * Math.pow(2, attempt)));
+          }
+        }
       }
 
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+      console.error("Ralat analisis Gemini AI:", lastError);
+      document.getElementById('scanningLine').classList.add('hidden');
+      document.getElementById('loadingIndicator').classList.add('hidden');
 
-      try {
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        const candidateText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-        if (!candidateText) {
-          throw new Error("Tiada respon diterima dari model.");
-        }
-
-        const parsedData = JSON.parse(candidateText);
-        displayAnalysisResults(parsedData);
-
-      } catch (err) {
-        console.error("Ralat analisis AI:", err);
-        displayFallbackResults();
-        showToast("Nota: Menggunakan anggaran tempatan secara automatik.", false);
-      } finally {
-        document.getElementById('loadingIndicator').classList.add('hidden');
-        document.getElementById('scanningLine').classList.add('hidden');
+      if (!apiKey) {
+        showToast("Sila masukkan Gemini API Key (ikon kunci di atas).", true);
+        openApiModal();
+      } else {
+        showToast("Gagal menganalisis gambar. Semak sambungan atau API Key anda.", true);
       }
     }
 
-    // Papar Hasil Analisis dari AI
-    function displayAnalysisResults(data) {
-      currentAnalysisData = {
-        id: Date.now(),
-        name: data.foodName || "Hidangan / Minuman",
-        category: data.category || "Makan Tengah Hari",
-        portion: data.portion || "1 hidangan",
-        calories: Number(data.calories) || 350,
-        carbs: Number(data.carbs) || 45,
-        protein: Number(data.protein) || 15,
-        fat: Number(data.fat) || 10,
-        tip: data.tip || "Kekalkan pemakanan seimbang dan minum air kosong secukupnya.",
-        ingredients: Array.isArray(data.ingredients) ? data.ingredients : ["Bahan dikesan daripada foto"],
-        time: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
-      };
-
-      document.getElementById('foodName').textContent = currentAnalysisData.name;
-      document.getElementById('detectedCategory').textContent = currentAnalysisData.category;
-      document.getElementById('portionEstimate').textContent = currentAnalysisData.portion;
-      document.getElementById('detectedCalories').textContent = currentAnalysisData.calories;
-      document.getElementById('foodCarbs').textContent = currentAnalysisData.carbs + "g";
-      document.getElementById('foodProtein').textContent = currentAnalysisData.protein + "g";
-      document.getElementById('foodFat').textContent = currentAnalysisData.fat + "g";
-      document.getElementById('dietTip').textContent = currentAnalysisData.tip;
-
-      const ingListEl = document.getElementById('ingredientsList');
-      ingListEl.innerHTML = "";
-      currentAnalysisData.ingredients.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        ingListEl.appendChild(li);
-      });
-
+    // Paparkan Keputusan Analisis ke Kad Keputusan
+    function displayAnalysisResult(item) {
+      document.getElementById('scanningLine').classList.add('hidden');
+      document.getElementById('loadingIndicator').classList.add('hidden');
       document.getElementById('resultCard').classList.remove('hidden');
-    }
 
-    // Fallback jika API menghadapi masalah
-    function displayFallbackResults() {
-      const demoResult = {
-        foodName: "Hidangan / Minuman (Anggaran)",
-        category: "Makan Tengah Hari",
-        portion: "1 hidangan sederhana",
-        calories: 400,
-        carbs: 50,
-        protein: 16,
-        fat: 12,
-        ingredients: ["Komponen utama hidangan", "Bahan pelengkap", "Anggaran saiz biasa"],
-        tip: "Seimbangkan pengambilan kalori harian anda dengan aktiviti fizikal dan air kosong."
-      };
-      displayAnalysisResults(demoResult);
+      document.getElementById('detectedCategory').textContent = item.category;
+      document.getElementById('foodName').textContent = item.name;
+      document.getElementById('portionEstimate').textContent = item.portion;
+      document.getElementById('detectedCalories').textContent = item.calories;
+      document.getElementById('foodCarbs').textContent = `${item.carbs}g`;
+      document.getElementById('foodProtein').textContent = `${item.protein}g`;
+      document.getElementById('foodFat').textContent = `${item.fat}g`;
+      document.getElementById('dietTip').textContent = item.tip;
+
+      const listEl = document.getElementById('ingredientsList');
+      listEl.innerHTML = '';
+      if (item.ingredients.length > 0) {
+        item.ingredients.forEach((ing) => {
+          const li = document.createElement('li');
+          li.textContent = ing;
+          listEl.appendChild(li);
+        });
+      } else {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} (${item.portion})`;
+        listEl.appendChild(li);
+      }
     }
 
     // Simpan makanan/minuman ke Firestore & UI
     window.saveCurrentFoodToDiary = async function() {
       if (!currentAnalysisData) return;
 
-      const mealToSave = { ...currentAnalysisData };
+      const mealToSave = {
+        ...currentAnalysisData,
+        syncKey: activeSyncKey
+      };
       const addedCalories = mealToSave.calories;
 
       if (currentUser) {
         try {
-          const mealDocRef = doc(getMealsCollectionRef(currentUser.uid), String(mealToSave.id));
+          const docId = storageMode === 'public'
+            ? `${activeSyncKey}_${mealToSave.id}`
+            : String(mealToSave.id);
+          const mealDocRef = doc(getMealsCollectionRef(), docId);
           await setDoc(mealDocRef, mealToSave);
           cancelAnalysis();
-          showToast(`+${addedCalories} kcal disimpan ke Firebase!`);
+          showToast(`+${addedCalories} kcal disimpan & disync!`);
           return;
         } catch (err) {
           console.error("Gagal menyimpan ke Firestore:", err);
@@ -942,7 +1105,11 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
     window.deleteMeal = async function(id) {
       if (currentUser) {
         try {
-          await deleteDoc(doc(getMealsCollectionRef(currentUser.uid), String(id)));
+          const targetMeal = meals.find(m => String(m.id) === String(id));
+          const docId = targetMeal?.docId || (
+            storageMode === 'public' ? `${activeSyncKey}_${id}` : String(id)
+          );
+          await deleteDoc(doc(getMealsCollectionRef(), docId));
           showToast("Item dipadamkan dari Firebase.");
           return;
         } catch (err) {
@@ -950,7 +1117,7 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
         }
       }
 
-      meals = meals.filter(m => m.id !== id);
+      meals = meals.filter(m => String(m.id) !== String(id));
       updateUI();
       showToast("Item telah dipadamkan.");
     };
@@ -963,7 +1130,10 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
         try {
           const batch = writeBatch(db);
           meals.forEach((meal) => {
-            batch.delete(doc(getMealsCollectionRef(currentUser.uid), String(meal.id)));
+            const docId = meal.docId || (
+              storageMode === 'public' ? `${activeSyncKey}_${meal.id}` : String(meal.id)
+            );
+            batch.delete(doc(getMealsCollectionRef(), docId));
           });
           await batch.commit();
           showToast("Semua rekod dipadamkan dari Firebase.");
@@ -1062,7 +1232,7 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
                 <span class="text-sm font-black text-orange-600">${meal.calories}</span>
                 <span class="text-[10px] text-stone-400 block -mt-0.5 font-semibold">kcal</span>
               </div>
-              <button onclick="deleteMeal(${meal.id})" title="Padam" class="text-stone-400 hover:text-rose-600 p-1.5 transition text-xs">
+              <button onclick="deleteMeal('${meal.id}')" title="Padam" class="text-stone-400 hover:text-rose-600 p-1.5 transition text-xs">
                 <i class="fa-regular fa-trash-can"></i>
               </button>
             </div>
@@ -1074,6 +1244,9 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
       renderListInto(container, filteredMeals);
       renderListInto(diaryContainer, meals);
     }
+
+    // Dedahkan updateUI secara global untuk event oninput pada kotak carian
+    window.updateUI = updateUI;
 
     // Render Tab Statistik & Peratus Makro
     function renderStats() {
@@ -1100,6 +1273,10 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
       document.getElementById('statProteinBar').style.width = `${proteinPct}%`;
       document.getElementById('statFatBar').style.width = `${fatPct}%`;
     }
+
+    // Mulakan aplikasi
+    updateUI();
+    initAuth();
   </script>
 </body>
 </html>
