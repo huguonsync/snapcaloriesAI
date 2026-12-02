@@ -19,12 +19,16 @@
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
+            cream: {
+              50: '#fdfaf6',
+              100: '#f8f2ea',
+              200: '#efe5d8',
+            },
+            accent: {
+              orange: '#ea580c',
+              orangeDark: '#c2410c',
+              green: '#166534',
+              greenSoft: '#dcfce7',
             }
           }
         }
@@ -33,122 +37,194 @@
   </script>
 
   <style>
-    /* Styling khas untuk paparan mobile feel */
+    /* Styling khas untuk paparan mobile feel dengan tema hangat & semula jadi */
     body {
-      background-color: #0f172a;
-      color: #f8fafc;
+      background-color: #efe5d8;
+      color: #1c1917;
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 4px;
     }
     .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #d6c7b2;
       border-radius: 4px;
     }
-    /* Animasi shimmer loading */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
     @keyframes pulse-slow {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      50% { opacity: 0.45; }
     }
     .animate-pulse-slow {
       animation: pulse-slow 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
   </style>
 </head>
-<body class="flex justify-center min-h-screen bg-slate-950 sm:p-4">
+<body class="flex justify-center min-h-screen bg-[#e7dccb] sm:p-4">
 
   <!-- Mobile Screen Container -->
-  <main class="w-full max-w-md bg-slate-900 min-h-screen sm:min-h-[840px] sm:rounded-3xl shadow-2xl flex flex-col relative overflow-hidden border border-slate-800">
+  <main class="w-full max-w-md bg-[#fdfaf6] min-h-screen sm:min-h-[840px] sm:rounded-[2rem] shadow-2xl flex flex-col relative overflow-hidden border border-[#e5d8c5]">
     
-    <!-- Top Bar -->
-    <header class="px-5 py-4 bg-slate-900/90 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between border-b border-slate-800">
-      <div class="flex items-center space-x-2">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-          <i class="fa-solid fa-fire-flame-curved text-lg"></i>
+    <!-- Top Header Bar -->
+    <header class="px-5 pt-4 pb-3 bg-[#fdfaf6]/95 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between border-b border-[#efe5d8]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-orange-600 flex items-center justify-center text-white shadow-sm">
+          <i class="fa-solid fa-fire-flame-curved text-base"></i>
         </div>
         <div>
-          <h1 class="text-base font-bold text-white tracking-tight flex items-center gap-1.5">
-            CalorieSnap <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded-full font-semibold">AI</span>
-          </h1>
-          <p class="text-xs text-slate-400">Pengira Kalori Makanan</p>
+          <div class="flex items-center gap-1.5">
+            <span class="text-base font-black tracking-tight text-orange-600 uppercase">CALORIESNAP</span>
+            <span class="text-[10px] font-bold bg-green-900 text-white px-1.5 py-0.5 rounded-full">AI</span>
+          </div>
+          <p class="text-[11px] text-stone-500 font-medium">Snap & Kira Kalori Makanan</p>
         </div>
       </div>
 
       <!-- Action Buttons: API Key & Daily Target -->
       <div class="flex items-center gap-1.5">
-        <button onclick="openApiModal()" title="Tetapan Gemini API Key" class="flex items-center justify-center w-8 h-8 text-xs bg-slate-800 hover:bg-slate-700 active:scale-95 transition rounded-full border border-slate-700 text-slate-300">
-          <i class="fa-solid fa-key text-amber-400"></i>
+        <button onclick="openApiModal()" title="Tetapan Gemini API Key" class="flex items-center justify-center w-9 h-9 text-xs bg-[#f5eee4] hover:bg-[#eadfce] active:scale-95 transition rounded-full border border-[#e5d8c5] text-stone-700">
+          <i class="fa-solid fa-key text-orange-600"></i>
         </button>
-        <button onclick="openGoalModal()" class="flex items-center space-x-1.5 text-xs bg-slate-800 hover:bg-slate-700 active:scale-95 transition px-3 py-1.5 rounded-full border border-slate-700 text-slate-300">
-          <i class="fa-solid fa-bullseye text-emerald-400"></i>
+        <button onclick="openGoalModal()" title="Tetapkan Sasaran Kalori" class="flex items-center gap-1.5 text-xs bg-[#f5eee4] hover:bg-[#eadfce] active:scale-95 transition px-3 py-2 rounded-full border border-[#e5d8c5] text-stone-800 font-semibold">
+          <i class="fa-solid fa-bullseye text-orange-600"></i>
           <span id="targetGoalLabel">2,000 kcal</span>
         </button>
       </div>
     </header>
 
-    <!-- Main Content Tabs -->
+    <!-- Main Content Area -->
     <div class="flex-1 overflow-y-auto custom-scrollbar pb-24 px-4 pt-3 space-y-4">
 
-      <!-- TAB 1: DASHBOARD & SCANNER -->
+      <!-- TAB 1: UTAMA (HOME / SNAP & DIARY) -->
       <div id="tabDashboard" class="space-y-4">
 
-        <!-- Daily Calorie Progress Card -->
-        <section class="p-4 rounded-2xl bg-gradient-to-br from-slate-800/80 to-slate-900 border border-slate-700/60 shadow-lg relative overflow-hidden">
-          <div class="flex justify-between items-start mb-3">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kalori Hari Ini</p>
-              <h2 class="text-2xl font-extrabold text-white mt-0.5">
-                <span id="currentCalories">0</span> <span class="text-xs font-normal text-slate-400">/ <span id="maxCalories">2000</span> kcal</span>
-              </h2>
-            </div>
-            <div id="calorieStatusBadge" class="text-xs px-2.5 py-1 rounded-full font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              Selamat
-            </div>
-          </div>
+        <!-- Search Bar (Cari Rekod Makanan Hari Ini) -->
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-stone-400 text-sm absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="searchMealInput"
+            oninput="updateUI()"
+            placeholder="Cari makanan atau minuman direkodkan..."
+            class="w-full bg-[#f4ede2] border border-[#e7dac8] rounded-2xl pl-10 pr-4 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-orange-500 transition"
+          >
+        </div>
 
-          <!-- Progress Bar -->
-          <div class="w-full bg-slate-700/50 rounded-full h-2.5 overflow-hidden mb-3">
-            <div id="calorieProgressBar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-
-          <!-- Macros Quick Pill Display -->
-          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
-            <div class="bg-slate-800/80 p-2 rounded-xl border border-slate-700/40">
-              <span class="text-[10px] text-blue-400 font-semibold block uppercase">Karbo</span>
-              <span class="text-sm font-bold text-slate-200" id="totalCarbs">0g</span>
+        <!-- Hero Banner Card (Konsep Kad Banner Hangat) -->
+        <section class="rounded-3xl bg-gradient-to-br from-[#f8e3c8] via-[#f4d7b2] to-[#ead0ae] p-4 border border-[#e2c299] shadow-sm relative overflow-hidden">
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <div class="col-span-7 space-y-1.5 z-10">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700">EAT SMART. TRACK EASY.</p>
+              <h2 class="text-lg font-black text-[#14532d] leading-tight">SNAP &amp; CHECK CALORIES</h2>
+              <p class="text-[11px] text-stone-700 leading-snug">
+                Ambil foto makanan atau minuman untuk kira kalori &amp; makro automatik.
+              </p>
+              <div class="pt-1 flex items-center gap-2">
+                <label class="cursor-pointer bg-orange-600 hover:bg-orange-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shadow-sm transition">
+                  <span>Snap Now</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                  <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
+                </label>
+              </div>
             </div>
-            <div class="bg-slate-800/80 p-2 rounded-xl border border-slate-700/40">
-              <span class="text-[10px] text-rose-400 font-semibold block uppercase">Protein</span>
-              <span class="text-sm font-bold text-slate-200" id="totalProtein">0g</span>
-            </div>
-            <div class="bg-slate-800/80 p-2 rounded-xl border border-slate-700/40">
-              <span class="text-[10px] text-amber-400 font-semibold block uppercase">Lemak</span>
-              <span class="text-sm font-bold text-slate-200" id="totalFat">0g</span>
+            <div class="col-span-5 flex flex-col items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-white/80 border-2 border-white shadow-md flex flex-col items-center justify-center text-center p-2">
+                <span class="text-[10px] font-bold uppercase text-stone-500">Hari Ini</span>
+                <span id="heroCalorieCount" class="text-lg font-black text-[#14532d] leading-tight">0</span>
+                <span class="text-[10px] font-semibold text-stone-600">/ <span id="heroGoalCount">2000</span> kcal</span>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Capture Trigger Box -->
-        <section class="bg-slate-800/50 border-2 border-dashed border-slate-700 hover:border-emerald-500/60 rounded-2xl p-5 text-center transition flex flex-col items-center justify-center relative group">
-          <div class="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-2.5 group-hover:scale-110 transition duration-300">
-            <i class="fa-solid fa-camera"></i>
+        <!-- Category Strip (Kategori Makanan & Minuman) -->
+        <section class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <button onclick="selectCategory('Semua')" data-cat="Semua" class="cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-white border-2 border-orange-500 text-orange-600 shadow-sm transition">
+            <i class="fa-solid fa-utensils text-sm mb-1"></i>
+            <span class="text-[10px] font-bold">Semua</span>
+          </button>
+          <button onclick="selectCategory('Sarapan')" data-cat="Sarapan" class="cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition">
+            <i class="fa-solid fa-mug-saucer text-sm mb-1 text-amber-700"></i>
+            <span class="text-[10px] font-semibold">Sarapan</span>
+          </button>
+          <button onclick="selectCategory('Makan Tengah Hari')" data-cat="Makan Tengah Hari" class="cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition">
+            <i class="fa-solid fa-bowl-rice text-sm mb-1 text-emerald-700"></i>
+            <span class="text-[10px] font-semibold">Tengah Hari</span>
+          </button>
+          <button onclick="selectCategory('Makan Malam')" data-cat="Makan Malam" class="cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition">
+            <i class="fa-solid fa-plate-wheat text-sm mb-1 text-orange-700"></i>
+            <span class="text-[10px] font-semibold">Malam</span>
+          </button>
+          <button onclick="selectCategory('Minuman')" data-cat="Minuman" class="cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition">
+            <i class="fa-solid fa-glass-water text-sm mb-1 text-sky-700"></i>
+            <span class="text-[10px] font-semibold">Minuman</span>
+          </button>
+          <button onclick="selectCategory('Snek')" data-cat="Snek" class="cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition">
+            <i class="fa-solid fa-cookie-bite text-sm mb-1 text-amber-600"></i>
+            <span class="text-[10px] font-semibold">Snek</span>
+          </button>
+        </section>
+
+        <!-- Daily Calorie & Macros Summary Card -->
+        <section class="p-4 rounded-3xl bg-white border border-[#eae0d2] shadow-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Ringkasan Kalori Hari Ini</p>
+              <h3 class="text-xl font-extrabold text-stone-900 mt-0.5">
+                <span id="currentCalories">0</span> <span class="text-xs font-medium text-stone-500">/ <span id="maxCalories">2000</span> kcal</span>
+              </h3>
+            </div>
+            <span id="calorieStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800">
+              Baki Sihat
+            </span>
           </div>
-          <h3 class="font-bold text-white text-base">Snap Makanan Anda</h3>
-          <p class="text-xs text-slate-400 max-w-[220px] mt-1 mb-4">Ambil foto hidangan atau minuman untuk dianalisis kalori secara automatik.</p>
-          
-          <div class="flex gap-2 w-full max-w-xs">
-            <!-- Native Camera Button -->
-            <label class="flex-1 cursor-pointer bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white py-2.5 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition">
+
+          <!-- Progress Bar -->
+          <div class="w-full bg-[#f2e9dc] rounded-full h-2.5 overflow-hidden">
+            <div id="calorieProgressBar" class="bg-orange-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <!-- Macros Quick Display -->
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div class="bg-[#faf6f0] p-2 rounded-2xl border border-[#efe5d8]">
+              <span class="text-[10px] text-sky-700 font-bold block uppercase">Karbo</span>
+              <span class="text-xs font-extrabold text-stone-800" id="totalCarbs">0g</span>
+            </div>
+            <div class="bg-[#faf6f0] p-2 rounded-2xl border border-[#efe5d8]">
+              <span class="text-[10px] text-rose-700 font-bold block uppercase">Protein</span>
+              <span class="text-xs font-extrabold text-stone-800" id="totalProtein">0g</span>
+            </div>
+            <div class="bg-[#faf6f0] p-2 rounded-2xl border border-[#efe5d8]">
+              <span class="text-[10px] text-amber-700 font-bold block uppercase">Lemak</span>
+              <span class="text-xs font-extrabold text-stone-800" id="totalFat">0g</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snap & Upload Trigger Card -->
+        <section class="bg-white border-2 border-dashed border-[#decbb2] hover:border-orange-500 rounded-3xl p-4 text-center transition">
+          <div class="flex items-center justify-center gap-2 text-orange-600 font-extrabold text-sm">
+            <i class="fa-solid fa-camera"></i>
+            <span>Snap Makanan atau Minuman</span>
+          </div>
+          <p class="text-[11px] text-stone-500 mt-1 mb-3">
+            Halakan kamera ke makanan/minuman atau pilih foto dari galeri anda.
+          </p>
+          <div class="flex gap-2">
+            <label class="flex-1 cursor-pointer bg-orange-600 hover:bg-orange-700 active:scale-95 text-white py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
               <i class="fa-solid fa-camera"></i>
-              <span>Kamera</span>
+              <span>Buka Kamera</span>
               <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
             </label>
-            <!-- Gallery Upload Button -->
-            <label class="flex-1 cursor-pointer bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-600 py-2.5 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition">
-              <i class="fa-solid fa-image"></i>
+            <label class="flex-1 cursor-pointer bg-[#f5eee4] hover:bg-[#eadfce] active:scale-95 text-stone-800 border border-[#e3d4c0] py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-image text-orange-600"></i>
               <span>Galeri</span>
               <input type="file" id="galleryInput" accept="image/*" class="hidden" onchange="handleImageSelected(event)">
             </label>
@@ -156,155 +232,162 @@
         </section>
 
         <!-- Preview & Live Analysis Status Area -->
-        <div id="analysisSection" class="hidden space-y-4">
-          <!-- Image Display Card -->
-          <div class="relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 aspect-video flex items-center justify-center">
-            <img id="imagePreview" src="" alt="Makanan Terpilih" class="w-full h-full object-cover">
-            <button onclick="cancelAnalysis()" class="absolute top-2 right-2 w-7 h-7 bg-slate-900/80 backdrop-blur rounded-full text-white text-xs flex items-center justify-center hover:bg-red-500 transition">
+        <div id="analysisSection" class="hidden space-y-3">
+          <div class="relative rounded-3xl overflow-hidden border border-[#e5d8c5] bg-stone-900 aspect-video flex items-center justify-center shadow-sm">
+            <img id="imagePreview" src="" alt="Makanan atau Minuman Terpilih" class="w-full h-full object-cover">
+            <button onclick="cancelAnalysis()" title="Batal" class="absolute top-2.5 right-2.5 w-8 h-8 bg-black/65 backdrop-blur rounded-full text-white text-xs flex items-center justify-center hover:bg-rose-600 transition">
               <i class="fa-solid fa-xmark"></i>
             </button>
-            <div id="scanningLine" class="hidden absolute inset-x-0 h-1 bg-emerald-400 shadow-[0_0_12px_#34d399] animate-bounce"></div>
+            <div id="scanningLine" class="hidden absolute inset-x-0 h-1 bg-orange-400 shadow-[0_0_12px_#fb923c] animate-bounce"></div>
           </div>
 
           <!-- Loading State Indicator -->
-          <div id="loadingIndicator" class="hidden p-4 rounded-xl bg-slate-800/90 border border-slate-700 text-center space-y-2">
-            <div class="inline-block animate-spin text-emerald-400 text-2xl">
+          <div id="loadingIndicator" class="hidden p-4 rounded-3xl bg-white border border-[#eae0d2] text-center space-y-1.5 shadow-sm">
+            <div class="inline-block animate-spin text-orange-600 text-xl">
               <i class="fa-solid fa-circle-notch"></i>
             </div>
-            <p class="text-sm font-semibold text-white animate-pulse-slow">Gemini AI sedang mengimbas hidangan...</p>
-            <p class="text-xs text-slate-400">Mengesan bahan, saiz bahagian & makronutrien</p>
+            <p class="text-xs font-extrabold text-stone-900 animate-pulse-slow">Gemini AI sedang menganalisis gambar...</p>
+            <p class="text-[11px] text-stone-500">Mengenal pasti makanan/minuman, saiz hidangan &amp; kalori</p>
           </div>
 
-          <!-- Result Details Card -->
-          <div id="resultCard" class="hidden p-4 rounded-2xl bg-slate-800/90 border border-slate-700 shadow-xl space-y-3">
-            <div class="flex justify-between items-start border-b border-slate-700/60 pb-3">
+          <!-- Analysis Result Card -->
+          <div id="resultCard" class="hidden p-4 rounded-3xl bg-white border border-[#eae0d2] shadow-md space-y-3">
+            <div class="flex justify-between items-start border-b border-[#f0e7da] pb-3">
               <div>
-                <span id="detectedCategory" class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sarapan / Hidangan</span>
-                <h4 id="foodName" class="text-xl font-bold text-white mt-1 capitalize">Nasi Lemak Ayam Goreng</h4>
-                <p id="portionEstimate" class="text-xs text-slate-400">1 pinggan biasa (~350g)</p>
+                <span id="detectedCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded-full">Hidangan</span>
+                <h4 id="foodName" class="text-lg font-extrabold text-stone-900 mt-1 capitalize">Nasi Lemak Ayam Goreng</h4>
+                <p id="portionEstimate" class="text-xs text-stone-500">1 pinggan biasa (~350g)</p>
               </div>
               <div class="text-right">
-                <span class="text-2xl font-black text-emerald-400" id="detectedCalories">640</span>
-                <span class="text-xs text-slate-400 block -mt-1 font-medium">kcal</span>
+                <span class="text-2xl font-black text-orange-600" id="detectedCalories">640</span>
+                <span class="text-[11px] text-stone-500 block -mt-0.5 font-semibold">kcal</span>
               </div>
             </div>
 
-            <!-- Macros Bar Display -->
-            <div class="space-y-1.5 pt-1">
-              <p class="text-xs font-semibold text-slate-300">Pecahan Makronutrien:</p>
+            <!-- Macros Breakdown -->
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold text-stone-700">Pecahan Makronutrien:</p>
               <div class="grid grid-cols-3 gap-2">
-                <div class="bg-slate-900/60 p-2 rounded-xl text-center border border-slate-700/50">
-                  <span class="text-[10px] text-blue-400 block font-medium">Karbohidrat</span>
-                  <span id="foodCarbs" class="text-xs font-bold text-white">72g</span>
+                <div class="bg-[#faf6f0] p-2 rounded-2xl text-center border border-[#efe5d8]">
+                  <span class="text-[10px] text-sky-700 block font-bold">Karbohidrat</span>
+                  <span id="foodCarbs" class="text-xs font-extrabold text-stone-900">72g</span>
                 </div>
-                <div class="bg-slate-900/60 p-2 rounded-xl text-center border border-slate-700/50">
-                  <span class="text-[10px] text-rose-400 block font-medium">Protein</span>
-                  <span id="foodProtein" class="text-xs font-bold text-white">25g</span>
+                <div class="bg-[#faf6f0] p-2 rounded-2xl text-center border border-[#efe5d8]">
+                  <span class="text-[10px] text-rose-700 block font-bold">Protein</span>
+                  <span id="foodProtein" class="text-xs font-extrabold text-stone-900">25g</span>
                 </div>
-                <div class="bg-slate-900/60 p-2 rounded-xl text-center border border-slate-700/50">
-                  <span class="text-[10px] text-amber-400 block font-medium">Lemak</span>
-                  <span id="foodFat" class="text-xs font-bold text-white">28g</span>
+                <div class="bg-[#faf6f0] p-2 rounded-2xl text-center border border-[#efe5d8]">
+                  <span class="text-[10px] text-amber-700 block font-bold">Lemak</span>
+                  <span id="foodFat" class="text-xs font-extrabold text-stone-900">28g</span>
                 </div>
               </div>
             </div>
 
-            <!-- Ingredient / Component Breakdown List -->
-            <div class="space-y-1.5 pt-1">
-              <p class="text-xs font-semibold text-slate-300">Komponen Yang Dikesan:</p>
-              <ul id="ingredientsList" class="text-xs text-slate-400 list-disc list-inside space-y-0.5 bg-slate-900/40 p-2.5 rounded-xl border border-slate-800">
-                <!-- Injected via JS -->
-              </ul>
+            <!-- Ingredients Breakdown -->
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold text-stone-700">Komponen Dikesan:</p>
+              <ul id="ingredientsList" class="text-xs text-stone-600 list-disc list-inside space-y-0.5 bg-[#faf6f0] p-3 rounded-2xl border border-[#efe5d8]"></ul>
             </div>
 
-            <!-- Dietician AI Advice / Note -->
-            <div class="bg-emerald-950/40 border border-emerald-800/40 rounded-xl p-3 flex items-start gap-2.5">
-              <i class="fa-solid fa-lightbulb text-emerald-400 mt-0.5 text-sm"></i>
-              <p id="dietTip" class="text-xs text-emerald-200/90 leading-relaxed">
-                Tinggi protein dari ayam goreng, kurangkan kuah sambal untuk mengurangkan kadar gula & minyak.
-              </p>
+            <!-- Nutritionist Note -->
+            <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 flex items-start gap-2.5">
+              <i class="fa-solid fa-lightbulb text-orange-600 mt-0.5 text-sm"></i>
+              <p id="dietTip" class="text-xs text-stone-700 leading-relaxed"></p>
             </div>
 
-            <!-- Action Button: Add to Diary -->
-            <button onclick="saveCurrentFoodToDiary()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition">
+            <!-- Save Button -->
+            <button onclick="saveCurrentFoodToDiary()" class="w-full bg-orange-600 hover:bg-orange-700 active:scale-98 text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-sm transition">
               <i class="fa-solid fa-plus-circle"></i>
               <span>Simpan ke Rekod Hari Ini</span>
             </button>
           </div>
         </div>
 
-        <!-- Recent Logs Header -->
-        <div class="pt-2 flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Makanan Terkini</h3>
-          <button onclick="clearTodayHistory()" class="text-[11px] text-slate-500 hover:text-rose-400 transition">Padam Semua</button>
+        <!-- Recent Meals Header -->
+        <div class="pt-1 flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Rekod Makanan &amp; Minuman</h3>
+          <button onclick="clearTodayHistory()" class="text-[11px] font-semibold text-stone-400 hover:text-rose-600 transition">Padam Semua</button>
         </div>
 
         <!-- Meal History List Container -->
-        <div id="mealListContainer" class="space-y-2">
-          <!-- Dynamically populated or empty state -->
-        </div>
+        <div id="mealListContainer" class="space-y-2.5"></div>
 
       </div>
 
-      <!-- TAB 2: DIARY & STATS -->
-      <div id="tabStats" class="hidden space-y-4">
-        <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 space-y-3">
-          <h3 class="font-bold text-white text-base flex items-center gap-2">
-            <i class="fa-solid fa-chart-pie text-emerald-400"></i>
-            Analisis Pemakanan
+      <!-- TAB 2: DIARI / SENARAI PENUH -->
+      <div id="tabDiary" class="hidden space-y-3">
+        <div class="bg-white p-4 rounded-3xl border border-[#eae0d2] shadow-sm">
+          <h3 class="font-extrabold text-stone-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-orange-600"></i>
+            <span>Diari Kalori Hari Ini</span>
           </h3>
-          <p class="text-xs text-slate-400">Keseimbangan nisbah makronutrien berdasarkan makanan yang diambil hari ini.</p>
+          <p class="text-xs text-stone-500 mt-0.5">
+            Semua makanan &amp; minuman yang anda snap dan simpan akan diselaraskan ke Firebase Firestore.
+          </p>
+        </div>
+        <div id="diaryFullListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 3: STATISTIK & TIPS -->
+      <div id="tabStats" class="hidden space-y-4">
+        <div class="bg-white p-4 rounded-3xl border border-[#eae0d2] shadow-sm space-y-3">
+          <h3 class="font-extrabold text-stone-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-orange-600"></i>
+            <span>Nisbah Makronutrien Hari Ini</span>
+          </h3>
+          <p class="text-xs text-stone-500">Keseimbangan karbohidrat, protein dan lemak berdasarkan rekod anda.</p>
           
-          <div class="space-y-3 pt-2">
+          <div class="space-y-3 pt-1">
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Karbohidrat (Sasaran: 50%)</span>
-                <span id="statCarbPct" class="font-bold text-blue-400">0%</span>
+                <span class="text-stone-700 font-semibold">Karbohidrat (Sasaran: 50%)</span>
+                <span id="statCarbPct" class="font-extrabold text-sky-700">0%</span>
               </div>
-              <div class="w-full bg-slate-900 rounded-full h-2">
-                <div id="statCarbBar" class="bg-blue-500 h-2 rounded-full" style="width: 0%"></div>
+              <div class="w-full bg-[#f2e9dc] rounded-full h-2">
+                <div id="statCarbBar" class="bg-sky-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
 
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Protein (Sasaran: 25%)</span>
-                <span id="statProteinPct" class="font-bold text-rose-400">0%</span>
+                <span class="text-stone-700 font-semibold">Protein (Sasaran: 25%)</span>
+                <span id="statProteinPct" class="font-extrabold text-rose-700">0%</span>
               </div>
-              <div class="w-full bg-slate-900 rounded-full h-2">
-                <div id="statProteinBar" class="bg-rose-500 h-2 rounded-full" style="width: 0%"></div>
+              <div class="w-full bg-[#f2e9dc] rounded-full h-2">
+                <div id="statProteinBar" class="bg-rose-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
 
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Lemak (Sasaran: 25%)</span>
-                <span id="statFatPct" class="font-bold text-amber-400">0%</span>
+                <span class="text-stone-700 font-semibold">Lemak (Sasaran: 25%)</span>
+                <span id="statFatPct" class="font-extrabold text-amber-700">0%</span>
               </div>
-              <div class="w-full bg-slate-900 rounded-full h-2">
-                <div id="statFatBar" class="bg-amber-500 h-2 rounded-full" style="width: 0%"></div>
+              <div class="w-full bg-[#f2e9dc] rounded-full h-2">
+                <div id="statFatBar" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Healthy Lifestyle Tips -->
-        <div class="bg-slate-800/50 p-4 rounded-2xl border border-slate-700/60 space-y-2">
-          <h4 class="text-sm font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-heart-pulse text-rose-400"></i>
-            Cadangan Gaya Hidup Sihat
+        <div class="bg-white p-4 rounded-3xl border border-[#eae0d2] shadow-sm space-y-2.5">
+          <h4 class="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+            <i class="fa-solid fa-heart-pulse text-orange-600"></i>
+            <span>Cadangan Gaya Hidup Sihat</span>
           </h4>
-          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+          <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <i class="fa-solid fa-check text-emerald-700 mt-0.5"></i>
               <span>Minum sekurang-kurangnya 2 - 3 liter air kosong sehari untuk membantu metabolisme.</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
-              <span>Gunakan konsep "Suku-Suku Separuh": Suku karbohidrat, suku protein, separuh sayur & buah-buahan.</span>
+              <i class="fa-solid fa-check text-emerald-700 mt-0.5"></i>
+              <span>Gunakan konsep "Suku-Suku Separuh": suku karbohidrat, suku protein, separuh sayur &amp; buah.</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
-              <span>Elakkan pengambilan minuman manis bergula tinggi seperti teh tarik atau boba semasa waktu makan utama.</span>
+              <i class="fa-solid fa-check text-emerald-700 mt-0.5"></i>
+              <span>Perhatikan kalori tersembunyi pada minuman manis seperti teh tarik, kopi susu atau jus bergula.</span>
             </li>
           </ul>
         </div>
@@ -312,73 +395,78 @@
 
     </div>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="absolute bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-6 py-2.5 flex justify-around items-center z-30">
-      <button onclick="switchTab('dashboard')" id="navDashboard" class="flex flex-col items-center text-emerald-400 transition-colors">
-        <i class="fa-solid fa-house text-lg"></i>
-        <span class="text-[10px] font-semibold mt-1">Utama</span>
+    <!-- Bottom Navigation Bar (Konsep Pil Aktif Jingga Seperti Gambar Rujukan) -->
+    <nav class="absolute bottom-0 inset-x-0 bg-[#fdfaf6]/95 backdrop-blur-md border-t border-[#eae0d2] px-4 py-2 flex justify-around items-center z-30">
+      <button onclick="switchTab('dashboard')" id="navDashboard" class="flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl bg-orange-600 text-white shadow-sm transition-all">
+        <i class="fa-solid fa-house text-sm"></i>
+        <span class="text-[10px] font-bold mt-0.5">Utama</span>
+      </button>
+
+      <button onclick="switchTab('diary')" id="navDiary" class="flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl text-stone-600 hover:text-orange-600 transition-all">
+        <i class="fa-solid fa-utensils text-sm"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Diari</span>
       </button>
 
       <!-- Center Quick Snap Button -->
-      <label class="cursor-pointer -top-5 relative bg-gradient-to-tr from-emerald-500 to-teal-400 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/40 hover:scale-105 active:scale-95 transition">
-        <i class="fa-solid fa-camera text-xl"></i>
+      <label class="cursor-pointer -top-4 relative bg-orange-600 hover:bg-orange-700 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-orange-600/30 active:scale-95 transition">
+        <i class="fa-solid fa-camera text-lg"></i>
         <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)">
       </label>
 
-      <button onclick="switchTab('stats')" id="navStats" class="flex flex-col items-center text-slate-400 hover:text-slate-200 transition-colors">
-        <i class="fa-solid fa-chart-simple text-lg"></i>
-        <span class="text-[10px] font-semibold mt-1">Statistik</span>
+      <button onclick="switchTab('stats')" id="navStats" class="flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl text-stone-600 hover:text-orange-600 transition-all">
+        <i class="fa-solid fa-chart-simple text-sm"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Statistik</span>
       </button>
     </nav>
 
     <!-- Modal Target Goal Setting -->
-    <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-slate-900 border border-slate-700 w-full max-w-xs rounded-2xl p-5 space-y-4">
-        <h3 class="font-bold text-base text-white">Tetapkan Sasaran Kalori</h3>
-        <p class="text-xs text-slate-400">Masukkan had kalori harian yang ingin dicapai (cth: 1800, 2000, 2500 kcal).</p>
+    <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-[#fdfaf6] border border-[#e5d8c5] w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-xl">
+        <h3 class="font-extrabold text-base text-stone-900">Tetapkan Sasaran Kalori</h3>
+        <p class="text-xs text-stone-500">Masukkan sasaran kalori harian anda (cth: 1800, 2000, 2500 kcal).</p>
         <div>
-          <input type="number" id="calorieGoalInput" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-white font-bold text-center text-lg focus:outline-none focus:border-emerald-500" placeholder="2000">
+          <input type="number" id="calorieGoalInput" class="w-full bg-white border border-[#d9c9b2] rounded-2xl px-3 py-2 text-stone-900 font-extrabold text-center text-lg focus:outline-none focus:border-orange-600" placeholder="2000">
         </div>
         <div class="flex gap-2">
-          <button onclick="closeGoalModal()" class="flex-1 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl">Batal</button>
-          <button onclick="saveCalorieGoal()" class="flex-1 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl">Simpan</button>
+          <button onclick="closeGoalModal()" class="flex-1 py-2.5 text-xs font-bold bg-[#f2e9dc] hover:bg-[#e5d8c5] text-stone-700 rounded-2xl transition">Batal</button>
+          <button onclick="saveCalorieGoal()" class="flex-1 py-2.5 text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white rounded-2xl transition">Simpan</button>
         </div>
       </div>
     </div>
 
     <!-- Modal Gemini API Key Setting -->
-    <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-slate-900 border border-slate-700 w-full max-w-xs rounded-2xl p-5 space-y-4">
-        <h3 class="font-bold text-base text-white flex items-center gap-2">
-          <i class="fa-solid fa-key text-amber-400"></i>
+    <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-[#fdfaf6] border border-[#e5d8c5] w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-xl">
+        <h3 class="font-extrabold text-base text-stone-900 flex items-center gap-2">
+          <i class="fa-solid fa-key text-orange-600"></i>
           <span>Gemini API Key</span>
         </h3>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Disimpan secara tempatan di pelayar anda (<code class="text-slate-300">localStorage</code>) untuk kegunaan di GitHub Pages.
+        <p class="text-xs text-stone-500 leading-relaxed">
+          Disimpan secara tempatan di pelayar anda (<code class="text-stone-700">localStorage</code>) untuk analisis gambar di GitHub Pages.
         </p>
         <div>
-          <input type="password" id="geminiApiKeyInput" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500" placeholder="AIzaSy...">
+          <input type="password" id="geminiApiKeyInput" class="w-full bg-white border border-[#d9c9b2] rounded-2xl px-3 py-2 text-stone-900 text-xs focus:outline-none focus:border-orange-600" placeholder="AIzaSy...">
         </div>
         <div class="flex gap-2">
-          <button onclick="closeApiModal()" class="flex-1 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl">Batal</button>
-          <button onclick="saveGeminiApiKey()" class="flex-1 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl">Simpan</button>
+          <button onclick="closeApiModal()" class="flex-1 py-2.5 text-xs font-bold bg-[#f2e9dc] hover:bg-[#e5d8c5] text-stone-700 rounded-2xl transition">Batal</button>
+          <button onclick="saveGeminiApiKey()" class="flex-1 py-2.5 text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white rounded-2xl transition">Simpan</button>
         </div>
       </div>
     </div>
 
     <!-- Toast Notification Box -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-800 border border-slate-700 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 transform transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 transform transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
       <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
       <span id="toastMessage">Mesej berjaya</span>
     </div>
 
     <!-- Indikator Status Sambungan Firebase -->
-    <div class="px-5 py-2 bg-slate-950/80 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400 z-20">
+    <div class="px-5 py-1.5 bg-[#f4ede2] border-t border-[#e5d8c5] flex items-center justify-between text-[10px] text-stone-600 z-20">
       <span class="flex items-center gap-1.5">
-        <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span id="dbStatusText">Menyambung ke Firebase...</span>
+        <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="dbStatusText" class="font-medium">Menyambung ke Firebase...</span>
       </span>
-      <span id="dbUserBadge" class="font-mono text-slate-500">Cloud Sync</span>
+      <span id="dbUserBadge" class="font-mono text-stone-500">Cloud Sync</span>
     </div>
 
   </main>
@@ -409,6 +497,7 @@
     // State Aplikasi
     let dailyGoal = 2000;
     let meals = [];
+    let selectedCategory = 'Semua';
     let currentAnalysisData = null;
     let currentUser = null;
     let unsubscribeMeals = null;
@@ -420,21 +509,21 @@
       if (!dot || !text) return;
 
       if (state === 'connected') {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-600";
       } else if (state === 'offline') {
-        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        dot.className = "w-2 h-2 rounded-full bg-rose-600";
       } else {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
       }
       text.textContent = label;
     }
 
-    // Dapatkan rujukan dokumen sasaran kalori pengguna
+    // Rujukan dokumen sasaran kalori pengguna
     function getGoalDocRef(uid) {
       return doc(db, 'artifacts', appId, 'users', uid, 'settings', 'calorieGoal');
     }
 
-    // Dapatkan rujukan koleksi log makanan pengguna
+    // Rujukan koleksi log makanan pengguna
     function getMealsCollectionRef(uid) {
       return collection(db, 'artifacts', appId, 'users', uid, 'meals');
     }
@@ -468,7 +557,6 @@
               id: docSnap.data().id || docSnap.id
             });
           });
-          // Susun rekod terkini di bahagian atas dalam memori JavaScript
           fetchedMeals.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
           meals = fetchedMeals;
           updateUI();
@@ -483,7 +571,7 @@
       );
     }
 
-    // Inisialisasi Auth & Firestore selepas halaman dimuatkan
+    // Inisialisasi Auth & Firestore
     window.addEventListener('DOMContentLoaded', async () => {
       updateUI();
       try {
@@ -517,18 +605,16 @@
       }
     });
 
-    // Fungsi Papar Toast Notifikasi
+    // Toast Notifikasi
     function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
       const toastMessage = document.getElementById('toastMessage');
       const toastIcon = document.getElementById('toastIcon');
 
       toastMessage.textContent = message;
-      if (isError) {
-        toastIcon.className = "fa-solid fa-triangle-exclamation text-rose-400";
-      } else {
-        toastIcon.className = "fa-solid fa-circle-check text-emerald-400";
-      }
+      toastIcon.className = isError
+        ? "fa-solid fa-triangle-exclamation text-rose-400"
+        : "fa-solid fa-circle-check text-emerald-400";
 
       toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
       toast.classList.add('opacity-100', 'translate-y-0');
@@ -539,23 +625,50 @@
       }, 3000);
     }
 
-    // Tukar Tab Antara Utama & Statistik
+    // Pilih kategori penapis
+    window.selectCategory = function(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-white border-2 border-orange-500 text-orange-600 shadow-sm transition";
+        } else {
+          btn.className = "cat-pill shrink-0 flex flex-col items-center justify-center px-3.5 py-2 rounded-2xl bg-[#f5eee4] border border-[#e7dac8] text-stone-700 hover:border-orange-300 transition";
+        }
+      });
+      updateUI();
+    };
+
+    // Tukar Tab Navigasi Bawah
     window.switchTab = function(tab) {
       const tabDash = document.getElementById('tabDashboard');
+      const tabDiary = document.getElementById('tabDiary');
       const tabStats = document.getElementById('tabStats');
+
       const navDash = document.getElementById('navDashboard');
+      const navDiary = document.getElementById('navDiary');
       const navStats = document.getElementById('navStats');
+
+      const inactiveClass = "flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl text-stone-600 hover:text-orange-600 transition-all";
+      const activeClass = "flex flex-col items-center justify-center px-4 py-1.5 rounded-2xl bg-orange-600 text-white shadow-sm transition-all";
+
+      tabDash.classList.add('hidden');
+      tabDiary.classList.add('hidden');
+      tabStats.classList.add('hidden');
+
+      navDash.className = inactiveClass;
+      navDiary.className = inactiveClass;
+      navStats.className = inactiveClass;
 
       if (tab === 'dashboard') {
         tabDash.classList.remove('hidden');
-        tabStats.classList.add('hidden');
-        navDash.className = "flex flex-col items-center text-emerald-400 transition-colors";
-        navStats.className = "flex flex-col items-center text-slate-400 hover:text-slate-200 transition-colors";
+        navDash.className = activeClass;
+      } else if (tab === 'diary') {
+        tabDiary.classList.remove('hidden');
+        navDiary.className = activeClass;
+        updateUI();
       } else {
-        tabDash.classList.add('hidden');
         tabStats.classList.remove('hidden');
-        navDash.className = "flex flex-col items-center text-slate-400 hover:text-slate-200 transition-colors";
-        navStats.className = "flex flex-col items-center text-emerald-400 transition-colors";
+        navStats.className = activeClass;
         renderStats();
       }
     };
@@ -594,7 +707,7 @@
       }
     };
 
-    // Modal Gemini API Key (untuk GitHub Pages / Persekitaran Luaran)
+    // Modal Gemini API Key
     window.openApiModal = function() {
       try {
         document.getElementById('geminiApiKeyInput').value = localStorage.getItem('caloriesnap_gemini_key') || '';
@@ -623,10 +736,12 @@
       closeApiModal();
     };
 
-    // Memproses fail imej yang diambil / dimuat naik
+    // Memproses fail imej makanan/minuman
     window.handleImageSelected = function(event) {
       const file = event.target.files[0];
       if (!file) return;
+
+      switchTab('dashboard');
 
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -651,7 +766,7 @@
       currentAnalysisData = null;
     };
 
-    // Panggilan API Gemini 3 Flash Multimodal
+    // Panggilan API Gemini Multimodal untuk analisis makanan & minuman
     async function analyzeFoodWithGemini(fullBase64String) {
       const base64Content = fullBase64String.split(',')[1];
       const mimeType = fullBase64String.split(';')[0].split(':')[1] || "image/jpeg";
@@ -659,28 +774,28 @@
       const systemPrompt = `Anda ialah pakar pemakanan (Nutritionist & Calorie Counter AI) terkemuka Malaysia & Asia Tenggara.
 Analisis gambar makanan atau minuman yang dimuat naik dengan teliti.
 Kenal pasti:
-1. Nama hidangan (Bahasa Melayu, sertakan nama popular jika masakan tempatan seperti Nasi Lemak, Roti Canai, Char Kway Teow, Teh Tarik, dll).
-2. Anggaran saiz hidangan (cth: 1 pinggan biasa, 1 cawan 250ml).
+1. Nama makanan atau minuman (Bahasa Melayu, sertakan nama popular jika hidangan/minuman tempatan seperti Nasi Lemak, Roti Canai, Char Kway Teow, Teh Tarik, Kopi Ais, Milo Ais, Air Kelapa, dll).
+2. Anggaran saiz hidangan atau sukatan minuman (cth: 1 pinggan biasa, 1 gelas 300ml).
 3. Anggaran jumlah kalori (kcal).
 4. Anggaran makronutrien dalam gram: Karbohidrat, Protein, Lemak.
 5. Senarai bahan atau komponen yang dikesan dalam gambar (3 hingga 5 komponen).
-6. Kategori waktu hidangan yang sesuai (Sarapan, Makan Tengah Hari, Makan Malam, Snek, Minuman).
+6. Kategori yang paling sesuai: pilih salah satu daripada ["Sarapan", "Makan Tengah Hari", "Makan Malam", "Minuman", "Snek"].
 7. Nasihat pemakanan ringkas dan padat (1-2 ayat).
 
 Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
 {
-  "foodName": "Nama Makanan",
+  "foodName": "Nama Makanan atau Minuman",
   "category": "Makan Tengah Hari",
   "portion": "1 pinggan biasa (~320g)",
   "calories": 550,
   "carbs": 65,
   "protein": 22,
   "fat": 18,
-  "ingredients": ["Beras putih & santan", "Ayam goreng", "Sambal manis", "Kacang & ikan bilis"],
-  "tip": "Kaya dengan protein, namun kurangkan sambal bergula untuk mengurangkan kalori."
+  "ingredients": ["Komponen 1", "Komponen 2", "Komponen 3"],
+  "tip": "Nasihat pemakanan ringkas."
 }`;
 
-      const userPrompt = "Sila kenal pasti makanan/minuman dalam gambar ini dan kira kandungan kalorinya secara terperinci.";
+      const userPrompt = "Sila kenal pasti makanan atau minuman dalam gambar ini dan kira kandungan kalorinya.";
 
       const payload = {
         contents: [
@@ -749,14 +864,14 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
     function displayAnalysisResults(data) {
       currentAnalysisData = {
         id: Date.now(),
-        name: data.foodName || "Hidangan Lazat",
-        category: data.category || "Makanan",
+        name: data.foodName || "Hidangan / Minuman",
+        category: data.category || "Makan Tengah Hari",
         portion: data.portion || "1 hidangan",
         calories: Number(data.calories) || 350,
         carbs: Number(data.carbs) || 45,
         protein: Number(data.protein) || 15,
         fat: Number(data.fat) || 10,
-        tip: data.tip || "Kekalkan pemakanan seimbang dan minum banyak air kosong.",
+        tip: data.tip || "Kekalkan pemakanan seimbang dan minum air kosong secukupnya.",
         ingredients: Array.isArray(data.ingredients) ? data.ingredients : ["Bahan dikesan daripada foto"],
         time: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
       };
@@ -772,7 +887,7 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
 
       const ingListEl = document.getElementById('ingredientsList');
       ingListEl.innerHTML = "";
-      currentAnalysisData.ingredients.forEach(item => {
+      currentAnalysisData.ingredients.forEach((item) => {
         const li = document.createElement('li');
         li.textContent = item;
         ingListEl.appendChild(li);
@@ -784,20 +899,20 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
     // Fallback jika API menghadapi masalah
     function displayFallbackResults() {
       const demoResult = {
-        foodName: "Hidangan Seimbang (Anggaran)",
-        category: "Makanan Utama",
+        foodName: "Hidangan / Minuman (Anggaran)",
+        category: "Makan Tengah Hari",
         portion: "1 hidangan sederhana",
-        calories: 450,
-        carbs: 55,
-        protein: 20,
-        fat: 14,
-        ingredients: ["Karbohidrat ruji", "Sumber protein utama", "Sayuran segar"],
-        tip: "Pastikan nisbah pinggan anda mengikut formula sihat suku-suku separuh."
+        calories: 400,
+        carbs: 50,
+        protein: 16,
+        fat: 12,
+        ingredients: ["Komponen utama hidangan", "Bahan pelengkap", "Anggaran saiz biasa"],
+        tip: "Seimbangkan pengambilan kalori harian anda dengan aktiviti fizikal dan air kosong."
       };
       displayAnalysisResults(demoResult);
     }
 
-    // Simpan ke senarai makanan hari ini (Firestore + UI)
+    // Simpan makanan/minuman ke Firestore & UI
     window.saveCurrentFoodToDiary = async function() {
       if (!currentAnalysisData) return;
 
@@ -820,10 +935,10 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
       meals.unshift(mealToSave);
       updateUI();
       cancelAnalysis();
-      showToast(`+${addedCalories} kcal berjaya ditambah ke log hari ini!`);
+      showToast(`+${addedCalories} kcal berjaya ditambah ke rekod hari ini!`);
     };
 
-    // Buang item daripada log
+    // Padam satu item
     window.deleteMeal = async function(id) {
       if (currentUser) {
         try {
@@ -840,7 +955,7 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
       showToast("Item telah dipadamkan.");
     };
 
-    // Padam semua rekod hari ini
+    // Padam semua rekod
     window.clearTodayHistory = async function() {
       if (meals.length === 0) return;
 
@@ -867,6 +982,7 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
     function updateUI() {
       document.getElementById('targetGoalLabel').textContent = `${dailyGoal.toLocaleString()} kcal`;
       document.getElementById('maxCalories').textContent = dailyGoal.toLocaleString();
+      document.getElementById('heroGoalCount').textContent = dailyGoal.toLocaleString();
 
       const totalCalories = meals.reduce((sum, item) => sum + Number(item.calories || 0), 0);
       const totalCarbs = meals.reduce((sum, item) => sum + Number(item.carbs || 0), 0);
@@ -874,6 +990,7 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
       const totalFat = meals.reduce((sum, item) => sum + Number(item.fat || 0), 0);
 
       document.getElementById('currentCalories').textContent = totalCalories.toLocaleString();
+      document.getElementById('heroCalorieCount').textContent = totalCalories.toLocaleString();
       document.getElementById('totalCarbs').textContent = `${totalCarbs}g`;
       document.getElementById('totalProtein').textContent = `${totalProtein}g`;
       document.getElementById('totalFat').textContent = `${totalFat}g`;
@@ -884,61 +1001,78 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
 
       const badge = document.getElementById('calorieStatusBadge');
       if (totalCalories > dailyGoal) {
-        badge.className = "text-xs px-2.5 py-1 rounded-full font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20";
+        badge.className = "text-[11px] px-2.5 py-1 rounded-full font-bold bg-rose-100 text-rose-800";
         badge.textContent = "Lebih Sasaran";
-        bar.className = "bg-rose-500 h-2.5 rounded-full transition-all duration-500";
+        bar.className = "bg-rose-600 h-2.5 rounded-full transition-all duration-500";
       } else if (totalCalories >= dailyGoal * 0.85) {
-        badge.className = "text-xs px-2.5 py-1 rounded-full font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20";
+        badge.className = "text-[11px] px-2.5 py-1 rounded-full font-bold bg-amber-100 text-amber-800";
         badge.textContent = "Hampir Capai";
-        bar.className = "bg-amber-400 h-2.5 rounded-full transition-all duration-500";
+        bar.className = "bg-amber-500 h-2.5 rounded-full transition-all duration-500";
       } else {
-        badge.className = "text-xs px-2.5 py-1 rounded-full font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+        badge.className = "text-[11px] px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800";
         badge.textContent = "Baki Sihat";
-        bar.className = "bg-gradient-to-r from-emerald-500 to-teal-400 h-2.5 rounded-full transition-all duration-500";
+        bar.className = "bg-orange-600 h-2.5 rounded-full transition-all duration-500";
       }
+
+      const searchQuery = (document.getElementById('searchMealInput')?.value || '').trim().toLowerCase();
+      const filteredMeals = meals.filter((m) => {
+        const matchesCat = selectedCategory === 'Semua' || (m.category || '').toLowerCase() === selectedCategory.toLowerCase();
+        const matchesSearch = !searchQuery || (m.name || '').toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
 
       const container = document.getElementById('mealListContainer');
-      container.innerHTML = "";
+      const diaryContainer = document.getElementById('diaryFullListContainer');
 
-      if (meals.length === 0) {
-        container.innerHTML = `
-          <div class="p-6 rounded-2xl bg-slate-800/30 border border-slate-800 text-center">
-            <i class="fa-solid fa-bowl-food text-slate-600 text-3xl mb-2"></i>
-            <p class="text-xs text-slate-400 font-medium">Belum ada makanan direkodkan hari ini.</p>
-            <p class="text-[11px] text-slate-500">Ambil foto hidangan anda menggunakan butang kamera di atas.</p>
-          </div>
-        `;
-        return;
+      function renderListInto(targetEl, listItems) {
+        if (!targetEl) return;
+        targetEl.innerHTML = "";
+
+        if (listItems.length === 0) {
+          targetEl.innerHTML = `
+            <div class="p-6 rounded-3xl bg-white border border-[#eae0d2] text-center shadow-xs">
+              <i class="fa-solid fa-bowl-food text-[#d6c7b2] text-3xl mb-2"></i>
+              <p class="text-xs text-stone-700 font-bold">Tiada rekod makanan atau minuman ditemui.</p>
+              <p class="text-[11px] text-stone-400 mt-0.5">Tekan butang kamera untuk snap &amp; kira kalori.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listItems.forEach((meal) => {
+          const isDrink = (meal.category || '').toLowerCase().includes('minuman');
+          const iconClass = isDrink ? 'fa-glass-water text-sky-700 bg-sky-50' : 'fa-utensils text-orange-600 bg-orange-50';
+          const itemEl = document.createElement('div');
+          itemEl.className = "p-3 rounded-2xl bg-white border border-[#eae0d2] flex items-center justify-between shadow-2xs hover:border-orange-300 transition";
+          itemEl.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl ${iconClass} flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid ${iconClass.split(' ')[0]}"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h4 class="text-xs font-extrabold text-stone-900 capitalize leading-tight">${meal.name}</h4>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#f5eee4] text-stone-600">${meal.category || 'Hidangan'}</span>
+                </div>
+                <p class="text-[10px] text-stone-500 mt-0.5">${meal.time || 'Hari ini'} • C:${meal.carbs}g P:${meal.protein}g F:${meal.fat}g</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-right">
+                <span class="text-sm font-black text-orange-600">${meal.calories}</span>
+                <span class="text-[10px] text-stone-400 block -mt-0.5 font-semibold">kcal</span>
+              </div>
+              <button onclick="deleteMeal(${meal.id})" title="Padam" class="text-stone-400 hover:text-rose-600 p-1.5 transition text-xs">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          `;
+          targetEl.appendChild(itemEl);
+        });
       }
 
-      meals.forEach(meal => {
-        const itemEl = document.createElement('div');
-        itemEl.className = "p-3 rounded-2xl bg-slate-800/70 border border-slate-700/60 flex items-center justify-between hover:bg-slate-800 transition";
-        itemEl.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center text-emerald-400 text-sm">
-              <i class="fa-solid fa-utensils"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-1.5">
-                <h4 class="text-xs font-bold text-white capitalize leading-tight">${meal.name}</h4>
-                <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-300">${meal.category || 'Makanan'}</span>
-              </div>
-              <p class="text-[10px] text-slate-400 mt-0.5">${meal.time || 'Hari ini'} • C:${meal.carbs}g P:${meal.protein}g F:${meal.fat}g</p>
-            </div>
-          </div>
-          <div class="flex items-center space-x-2">
-            <div class="text-right">
-              <span class="text-sm font-bold text-emerald-400">${meal.calories}</span>
-              <span class="text-[10px] text-slate-400 block -mt-1">kcal</span>
-            </div>
-            <button onclick="deleteMeal(${meal.id})" class="text-slate-500 hover:text-rose-400 p-1.5 transition text-xs">
-              <i class="fa-regular fa-trash-can"></i>
-            </button>
-          </div>
-        `;
-        container.appendChild(itemEl);
-      });
+      renderListInto(container, filteredMeals);
+      renderListInto(diaryContainer, meals);
     }
 
     // Render Tab Statistik & Peratus Makro
