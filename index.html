@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
@@ -77,11 +77,16 @@
         </div>
       </div>
 
-      <!-- Reset Daily Target Button -->
-      <button onclick="openGoalModal()" class="flex items-center space-x-1.5 text-xs bg-slate-800 hover:bg-slate-700 active:scale-95 transition px-3 py-1.5 rounded-full border border-slate-700 text-slate-300">
-        <i class="fa-solid fa-bullseye text-emerald-400"></i>
-        <span id="targetGoalLabel">2,000 kcal</span>
-      </button>
+      <!-- Action Buttons: API Key & Daily Target -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openApiModal()" title="Tetapan Gemini API Key" class="flex items-center justify-center w-8 h-8 text-xs bg-slate-800 hover:bg-slate-700 active:scale-95 transition rounded-full border border-slate-700 text-slate-300">
+          <i class="fa-solid fa-key text-amber-400"></i>
+        </button>
+        <button onclick="openGoalModal()" class="flex items-center space-x-1.5 text-xs bg-slate-800 hover:bg-slate-700 active:scale-95 transition px-3 py-1.5 rounded-full border border-slate-700 text-slate-300">
+          <i class="fa-solid fa-bullseye text-emerald-400"></i>
+          <span id="targetGoalLabel">2,000 kcal</span>
+        </button>
+      </div>
     </header>
 
     <!-- Main Content Tabs -->
@@ -341,6 +346,26 @@
       </div>
     </div>
 
+    <!-- Modal Gemini API Key Setting -->
+    <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-700 w-full max-w-xs rounded-2xl p-5 space-y-4">
+        <h3 class="font-bold text-base text-white flex items-center gap-2">
+          <i class="fa-solid fa-key text-amber-400"></i>
+          <span>Gemini API Key</span>
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Disimpan secara tempatan di pelayar anda (<code class="text-slate-300">localStorage</code>) untuk kegunaan di GitHub Pages.
+        </p>
+        <div>
+          <input type="password" id="geminiApiKeyInput" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500" placeholder="AIzaSy...">
+        </div>
+        <div class="flex gap-2">
+          <button onclick="closeApiModal()" class="flex-1 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl">Batal</button>
+          <button onclick="saveGeminiApiKey()" class="flex-1 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl">Simpan</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast Notification Box -->
     <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-800 border border-slate-700 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 transform transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
       <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -363,7 +388,7 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Konfigurasi Firebase (ganti dengan objek firebaseConfig anda apabila dihoskan ke GitHub)
+    // Konfigurasi Firebase untuk projek snap-calories-ai
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'snap-calories-ai';
     const firebaseConfig = typeof __firebase_config !== 'undefined'
       ? JSON.parse(__firebase_config)
@@ -569,6 +594,35 @@
       }
     };
 
+    // Modal Gemini API Key (untuk GitHub Pages / Persekitaran Luaran)
+    window.openApiModal = function() {
+      try {
+        document.getElementById('geminiApiKeyInput').value = localStorage.getItem('caloriesnap_gemini_key') || '';
+      } catch (err) {
+        console.warn("Tidak dapat membaca localStorage:", err);
+      }
+      document.getElementById('apiModal').classList.remove('hidden');
+    };
+    window.closeApiModal = function() {
+      document.getElementById('apiModal').classList.add('hidden');
+    };
+    window.saveGeminiApiKey = function() {
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      try {
+        if (key) {
+          localStorage.setItem('caloriesnap_gemini_key', key);
+          showToast("Gemini API Key disimpan di pelayar anda.");
+        } else {
+          localStorage.removeItem('caloriesnap_gemini_key');
+          showToast("Gemini API Key dikosongkan.");
+        }
+      } catch (err) {
+        console.error("Gagal menyimpan API Key ke localStorage:", err);
+        showToast("Gagal menyimpan API Key.", true);
+      }
+      closeApiModal();
+    };
+
     // Memproses fail imej yang diambil / dimuat naik
     window.handleImageSelected = function(event) {
       const file = event.target.files[0];
@@ -606,7 +660,7 @@
 Analisis gambar makanan atau minuman yang dimuat naik dengan teliti.
 Kenal pasti:
 1. Nama hidangan (Bahasa Melayu, sertakan nama popular jika masakan tempatan seperti Nasi Lemak, Roti Canai, Char Kway Teow, Teh Tarik, dll).
-2. Anggaran saiz hidangan (cth: 1 pinggan sederhana, 1 cawan 250ml).
+2. Anggaran saiz hidangan (cth: 1 pinggan biasa, 1 cawan 250ml).
 3. Anggaran jumlah kalori (kcal).
 4. Anggaran makronutrien dalam gram: Karbohidrat, Protein, Lemak.
 5. Senarai bahan atau komponen yang dikesan dalam gambar (3 hingga 5 komponen).
@@ -651,8 +705,14 @@ Format jawapan WAJIB adalah JSON SAHAJA yang menepati struktur berikut:
         }
       };
 
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      let apiKey = "";
+      try {
+        apiKey = localStorage.getItem('caloriesnap_gemini_key') || "";
+      } catch (err) {
+        console.warn("Tidak dapat membaca API Key dari localStorage:", err);
+      }
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       try {
         const response = await fetch(apiUrl, {
